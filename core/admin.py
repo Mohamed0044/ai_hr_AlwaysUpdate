@@ -10,6 +10,9 @@ from .models import (
     Resume,
     ScreeningResult,
     InterviewQuestionSet,
+    InterviewSession,
+    InterviewAnswer,
+    AnswerEvaluation,
 )
 
 
@@ -58,4 +61,28 @@ class InterviewQuestionSetAdmin(admin.ModelAdmin):
     list_display = ('candidate', 'job_position', 'generated_at')
     search_fields = ('candidate__full_name', 'job_position__title')
     list_filter = ('job_position',)
+    readonly_fields = ('generated_at',)
+
+
+@admin.register(InterviewSession)
+class InterviewSessionAdmin(admin.ModelAdmin):
+    list_display = ('candidate', 'job_position', 'status', 'current_index', 'total_questions', 'created_at')
+    search_fields = ('candidate__full_name', 'candidate_number', 'job_position__title')
+    list_filter = ('status', 'job_position')
+    readonly_fields = ('created_at',)
+
+
+@admin.register(InterviewAnswer)
+class InterviewAnswerAdmin(admin.ModelAdmin):
+    list_display = ('session', 'order', 'category', 'answered_at')
+    search_fields = ('session__candidate__full_name', 'question_text', 'answer_text')
+    list_filter = ('category',)
+    readonly_fields = ('answered_at',)
+
+
+@admin.register(AnswerEvaluation)
+class AnswerEvaluationAdmin(admin.ModelAdmin):
+    list_display = ('session', 'interview_score', 'final_score', 'final_recommendation', 'generated_at')
+    search_fields = ('session__candidate__full_name', 'session__job_position__title')
+    list_filter = ('final_recommendation',)
     readonly_fields = ('generated_at',)

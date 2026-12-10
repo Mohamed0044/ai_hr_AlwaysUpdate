@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG', cast=bool)
+DEBUG = config('DEBUG', default=False, cast=bool)
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', cast=Csv())
 
 
@@ -133,3 +133,14 @@ MAILERS = {
 }
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+
+
+
+OPENAI_MODEL=config("OPENAI_MODEL")
+OPENAI_APIKEY=config("OPENAI_APIKEY")
+OPENAI_DEFAULT_TEMPERATURE=config("OPENAI_DEFAULT_TEMPERATURE", cast=float)
+TWILIO_ACCOUNT_SID=config("TWILIO_ACCOUNT_SID", default="")
+TWILIO_AUTH_TOKEN=config("TWILIO_AUTH_TOKEN", default="")
+TWILIO_WHATSAPP_FROM=config("TWILIO_WHATSAPP_FROM", default="")
+TWILIO_WEBHOOK_URL=config("TWILIO_WEBHOOK_URL", default="")
